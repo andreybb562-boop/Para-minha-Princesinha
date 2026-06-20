@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Você, Meu Amor 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['Dancing Script', 'cursive'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            love: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+    /* Floating Hearts */
+    .floating-heart {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+      10% { opacity: 0.8; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-100vh) rotate(720deg) scale(1.2); }
+    }
+
+    /* Pulse animation */
+    @keyframes pulse-heart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .pulse-heart { animation: pulse-heart 1.5s ease-in-out infinite; }
+
+    /* Fade in up */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+
+    /* Fade in */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .fade-in { animation: fadeIn 1.5s ease-out forwards; }
+
+    /* Glow */
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 20px rgba(244, 63, 94, 0.3), 0 0 40px rgba(244, 63, 94, 0.1); }
+      50% { text-shadow: 0 0 30px rgba(244, 63, 94, 0.5), 0 0 60px rgba(244, 63, 94, 0.2); }
+    }
+    .glow { animation: glow 3s ease-in-out infinite; }
+
+    /* Sparkle */
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Timeline line draw */
+    @keyframes drawLine {
+      from { height: 0; }
+      to { height: 100%; }
+    }
+
+    /* Counter box */
+    .counter-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .counter-box:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(244, 63, 94, 0.3);
+    }
+
+    /* Timeline card */
+    .timeline-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,241,242,0.95));
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .timeline-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(244, 63, 94, 0.15);
+    }
+
+    /* Love letter */
+    .love-letter {
+      background: linear-gradient(135deg, #fff1f2, #ffffff, #ffe4e6);
+      box-shadow: 0 10px 40px rgba(244, 63, 94, 0.15);
+      position: relative;
+    }
+    .love-letter::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f43f5e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      border-radius: inherit;
+      opacity: 0.5;
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Background gradient animation */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gradient-bg {
+      background: linear-gradient(-45deg, #fff1f2, #fecdd3, #ffe4e6, #ffffff);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    /* Hero background */
+    .hero-bg {
+      background: linear-gradient(135deg, #9f1239 0%, #e11d48 25%, #fb7185 50%, #fda4af 75%, #ffe4e6 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+    }
+
+    /* Music button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e11d48, #fb7185);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 20px rgba(225, 29, 72, 0.4);
+      transition: transform 0.3s ease;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+    .music-btn.playing i { animation: pulse-heart 1s ease-in-out infinite; }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+
+    /* Image frame */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(244,63,94,0.1), transparent);
+      pointer-events: none;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff1f2; }
+    ::-webkit-scrollbar-thumb { background: #fda4af; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #fb7185; }
+  </style>
+</head>
+<body class="font-poppins bg-love-50 text-gray-800">
+
+  <!-- Floating Hearts Container -->
+  <div id="hearts-container"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Stars -->
+    <div id="stars-container" class="absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 text-center px-4 max-w-3xl mx-auto fade-in">
+      <!-- Heart icon -->
+      <div class="mb-6">
+        <span class="text-6xl md:text-8xl pulse-heart inline-block">💖</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="font-script text-5xl md:text-7xl lg:text-8xl text-white mb-4 glow drop-shadow-lg">
+        Para a Menina mais Linda da terra.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-white/90 text-lg md:text-xl mb-8 font-light tracking-wide">
+        Cada momento, cada segundo que passo com você, me muda pra melhor
+      </p>
+
+      <!-- Date badge -->
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 text-white border border-white/30">
+        <span>💍</span>
+        <span class="font-medium">Desde 21 de Fevereiro de 2026</span>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="mt-16 animate-bounce">
+        <a href="#contador" class="text-white/70 hover:text-white transition-colors">
+          <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Decorative circles -->
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/5 rounded-full blur-xl"></div>
+    <div class="absolute bottom-20 right-10 w-48 h-48 bg-white/5 rounded-full blur-xl"></div>
+  </section>
+
+  <!-- ===== COUNTER SECTION ===== -->
+  <section id="contador" class="py-20 md:py-32 gradient-bg relative">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <div class="reveal">
+        <span class="text-4xl mb-4 inline-block">💕</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-3">Tempo Juntos</h2>
+        <p class="text-love-500 mb-12 text-lg">Cada momento nosso, conta alguma historia</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 reveal">
+        <div class="counter-box rounded-2xl p-6 md:p-8 text-center">
+          <div id="days" class="text-4xl md:text-5xl font-bold text-love-600 mb-1">0</div>
+          <div class="text-love-400 text-sm md:text-base uppercase tracking-wider font-medium">Dias</div>
+        </div>
+        <div class="counter-box rounded-2xl p-6 md:p-8 text-center">
+          <div id="hours" class="text-4xl md:text-5xl font-bold text-love-600 mb-1">0</div>
+          <div class="text-love-400 text-sm md:text-base uppercase tracking-wider font-medium">Horas</div>
+        </div>
+        <div class="counter-box rounded-2xl p-6 md:p-8 text-center">
+          <div id="minutes" class="text-4xl md:text-5xl font-bold text-love-600 mb-1">0</div>
+          <div class="text-love-400 text-sm md:text-base uppercase tracking-wider font-medium">Minutos</div>
+        </div>
+        <div class="counter-box rounded-2xl p-6 md:p-8 text-center">
+          <div id="seconds" class="text-4xl md:text-5xl font-bold text-love-600 mb-1">0</div>
+          <div class="text-love-400 text-sm md:text-base uppercase tracking-wider font-medium">Segundos</div>
+        </div>
+      </div>
+
+      <!-- Total time detail -->
+      <div class="mt-12 reveal">
+        <div class="inline-flex flex-wrap justify-center gap-4 md:gap-8 bg-white/60 backdrop-blur-sm rounded-2xl px-6 py-4 md:px-10 md:py-6 border border-love-100">
+          <div class="text-center">
+            <div id="total-months" class="text-2xl md:text-3xl font-bold text-love-600">0</div>
+            <div class="text-love-400 text-xs uppercase tracking-wider">Meses</div>
+          </div>
+          <div class="w-px bg-love-200 hidden md:block"></div>
+          <div class="text-center">
+            <div id="total-weeks" class="text-2xl md:text-3xl font-bold text-love-600">0</div>
+            <div class="text-love-400 text-xs uppercase tracking-wider">Semanas</div>
+          </div>
+          <div class="w-px bg-love-200 hidden md:block"></div>
+          <div class="text-center">
+            <div id="total-heartbeats" class="text-2xl md:text-3xl font-bold text-love-600">0</div>
+            <div class="text-love-400 text-xs uppercase tracking-wider">Batidas de coração ❤️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE SECTION ===== -->
+  <section id="timeline" class="py-20 md:py-32 bg-white relative">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-16 reveal">
+        <span class="text-4xl mb-4 inline-block">🌹</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-3">Nossa História</h2>
+        <p class="text-love-400 text-lg">Os capítulos mais bonitos da nossa história</p>
+      </div>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-love-200 h-full rounded-full hidden md:block"></div>
+        <div class="absolute left-6 w-1 bg-love-200 h-full rounded-full md:hidden"></div>
+
+        <!-- Event 1 -->
+        <div class="relative flex flex-col md:flex-row items-center mb-12 reveal">
+          <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 ml-14 md:ml-0 md:pl-0">
+            <div class="timeline-card rounded-2xl p-6 shadow-lg">
+              <div class="font-script text-2xl text-love-600 mb-2">29 de Agosto de 2024</div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">O Dia Que Nos Conhecemos ✨</h3>
+              <p class="text-gray-500 leading-relaxed">O universo se conspirou para nossos caminhos se cruzarem. Naquele dia, eu cheguei naquela escola horrivel, achando que seria como qualquer outra. Mas vi você.</p>
+              <div class="mt-4">
+                <img src="https://i.postimg.cc/mRJS3V1n/foto1.png?dl=1" alt="Foto 1" class="rounded-xl w-full object-contain bg-white/50 photo-frame shadow-md" style="max-height: 360px; min-height: 220px;">
+              </div>
+            </div>
+          </div>
+          <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-12 h-12 bg-love-500 rounded-full flex items-center justify-center text-white shadow-lg z-10 order-1 md:order-2">
+            <span>🌟</span>
+          </div>
+          <div class="md:w-1/2 order-3"></div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="relative flex flex-col md:flex-row items-center mb-12 reveal">
+          <div class="md:w-1/2 order-2 md:order-1"></div>
+          <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-12 h-12 bg-love-500 rounded-full flex items-center justify-center text-white shadow-lg z-10 order-1 md:order-2">
+            <span>💗</span>
+          </div>
+          <div class="md:w-1/2 md:pl-12 order-2 md:order-3 ml-14 md:ml-0">
+            <div class="timeline-card rounded-2xl p-6 shadow-lg">
+              <div class="font-script text-2xl text-love-600 mb-2">Nossa Conexão</div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">Os Primeiros Sorrisos 💬</h3>
+              <p class="text-gray-500 leading-relaxed">Cada conversa era mais especial que a anterior. Descobrimos que tínhamos muito em comum e que o tempo voava quando estávamos juntos. A gente tava apaixonado Um no outro.</p>
+              <div class="mt-4">
+                <img src="https://i.postimg.cc/jKmh6vn9/foto2.png?dl=1" alt="Foto 2" class="rounded-xl w-full object-contain bg-white/50 photo-frame shadow-md" style="max-height: 360px; min-height: 220px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="relative flex flex-col md:flex-row items-center mb-12 reveal">
+          <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 ml-14 md:ml-0 md:pl-0">
+            <div class="timeline-card rounded-2xl p-6 shadow-lg">
+              <div class="font-script text-2xl text-love-600 mb-2">21 de Fevereiro de 2026</div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">Começamos a namorar💍</h3>
+              <p class="text-gray-500 leading-relaxed">O dia mais esperado finalmente chegou! O dia em que decidimos tornar oficial aquilo que nossos corações já sabiam há muito tempo, mas a gente prefiria esconder.</p>
+              <div class="mt-4">
+                <img src="https://i.postimg.cc/9VKBP1wK/foto3.jpg?dl=1" alt="Foto 3" class="rounded-xl w-full object-contain bg-white/50 photo-frame shadow-md" style="max-height: 360px; min-height: 220px;">
+              </div>
+            </div>
+          </div>
+          <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-14 h-14 bg-love-600 rounded-full flex items-center justify-center text-white shadow-lg z-10 order-1 md:order-2 ring-4 ring-love-200">
+            <span class="text-2xl">💖</span>
+          </div>
+          <div class="md:w-1/2 order-3"></div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="relative flex flex-col md:flex-row items-center mb-12 reveal">
+          <div class="md:w-1/2 order-2 md:order-1"></div>
+          <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-12 h-12 bg-love-500 rounded-full flex items-center justify-center text-white shadow-lg z-10 order-1 md:order-2">
+            <span>♾️</span>
+          </div>
+          <div class="md:w-1/2 md:pl-12 order-2 md:order-3 ml-14 md:ml-0">
+            <div class="timeline-card rounded-2xl p-6 shadow-lg">
+              <div class="font-script text-2xl text-love-600 mb-2">Hoje & Sempre</div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">E Continuamos 🌈</h3>
+              <p class="text-gray-500 leading-relaxed">E nossa história continua sendo escrita a cada dia, com cada sorriso , cada abraço apertado e cada sonho construído juntos. O melhor ainda está por vir!</p>
+              <div class="mt-4"> 
+                <img src="https://i.postimg.cc/6wghVz4H/foto4.jpg?dl=1" alt="Foto 4" class="rounded-xl w-full object-contain bg-white/50 photo-frame shadow-md" style="max-height: 360px; min-height: 220px;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REASONS I LOVE YOU ===== -->
+  <section id="razoes" class="py-20 md:py-32 gradient-bg relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-16 reveal">
+        <span class="text-4xl mb-4 inline-block">💝</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-3">Razões Para Te Amar</h2>
+        <p class="text-love-400 text-lg">São infinitas, mas aqui estão algumas</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">😍</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Seu Sorriso</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">É a coisa mais linda que eu já vi. Ilumina qualquer lugar e faz meu coração pular de felicidade.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">🤗</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Seus Abraços</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Onde eu me sinto mais seguro no mundo. É como se todos os problemas sumissem nos seus braços.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">💪</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Sua Força</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Você é a pessoa mais forte que conheço.  Mesmo em momentos dificeis, você nunca abaixa a cabeça.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">😂</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Nosas Risadas</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">As gargalhadas que compartilhamos são minha música favorita. Com você, até o silêncio é confortável.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">🦋</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Sua Essência</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Você é única e especial de um jeito que não dá pra explicar. Simplesmente é você, e isso ja ta otimo.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-love-100">
+          <div class="text-3xl mb-3">🌟</div>
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">Seu Coração</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">O jeito que você cuida de mim e me faz se sentir amado como nunca antes, faz eu te amar cada dia mais</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOVE LETTER SECTION ===== -->
+  <section id="carta" class="py-20 md:py-32 bg-white relative">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-12 reveal">
+        <span class="text-4xl mb-4 inline-block">💌</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-3">Carta de Amor</h2>
+        <p class="text-love-400 text-lg">Escrita com todo o meu coração</p>
+      </div>
+
+      <div class="love-letter rounded-3xl p-8 md:p-12 reveal relative">
+        <div class="relative z-10">
+          <div class="font-script text-2xl text-love-600 mb-6">Meu amor,</div>
+
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Se alguém me perguntasse qual é o melhor dia da minha vida, eu diria que foi aquele 29 de agosto de 2024, quando o destino decidiu nos apresentar. Eu não fazia ideia de que aquele dia mudaria tudo.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed mb-4">
+            De lá pra cá, cada momento ao seu lado se tornou um presente. Você é a razão do meu sorriso, minha paz nos dias difíceis, minha aventura no pais das maravilhas, você e tudo que eu sempre quis e sonhei.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed mb-4">
+            No dia 21 de fevereiro de 2026, fizemos o que nossos corações já sabiam: escolhemos um ao outro. E eu te escolheria mil vezes, em mil vidas, em mil universos diferentes. (Mesmo estando bebada naquela hora kk)
+          </p>
+
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Obrigado por ser quem você é. Obrigado por cada sorriso, cada abraço, cada momento. Você é meu amor, minha melhor amiga, minha pessoa favorita no mundo.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Te amo hoje, amanhã e sempre. E depois do sempre, te amo de novo. 💖
+          </p>
+
+          <div class="font-script text-2xl text-blue-600 text-right">
+            Com todo o meu amor,<br>
+            <span class="text-3xl text-blue-700">Seu pequeno Ogum ⚔️💕</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMORIES / PHOTOS SECTION ===== -->
+  <section id="fotos" class="py-20 md:py-32 gradient-bg relative">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-16 reveal">
+        <span class="text-4xl mb-4 inline-block">📸</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-3">Nossos Momentos</h2>
+        <p class="text-love-400 text-lg">Algumas das nossas infinitas memorias</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
+        <div class="photo-frame rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <img src="https://i.postimg.cc/sMLn27Cy/fotos-da-galeria-1.webp" alt="Fotos da galeria 1" class="w-full h-[420px] object-contain bg-white/50 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="photo-frame rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <img src="https://i.postimg.cc/DS0jF5Hm/fotos-da-galeria-2.jpg" alt="Fotos da galeria 2" class="w-full h-[420px] object-contain bg-white/50 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="photo-frame rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <img src="https://i.postimg.cc/tscrgWGj/fotos-da-galeria-4.jpg" alt="Fotos da galeria 4" class="w-full h-[420px] object-contain bg-white/50 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="photo-frame rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <img src="https://i.postimg.cc/w1rWBLYg/fotos-da-galeria-6.jpg" alt="Fotos da galeria 6" class="w-full h-[420px] object-contain bg-white/50 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="photo-frame rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 sm:col-span-2">
+          <img src="https://i.postimg.cc/dhfW0rcs/fotos-da-galeria-7.png" alt="Fotos da galeria 7" class="w-full h-[520px] object-contain bg-white/50 hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+
+      <p class="text-center text-love-400 mt-8 text-sm italic reveal">
+        Essas são apenas algumas memórias... As melhores estão guardadas na lixeira de alguma nuvem da apple kkk 🤍
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== LOVE QUOTES ===== -->
+  <section class="py-20 md:py-32 bg-white relative">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <div class="reveal">
+        <span class="text-4xl mb-4 inline-block">💬</span>
+        <h2 class="font-script text-4xl md:text-5xl text-love-700 mb-12">Frases Que Me Lembrao Você</h2>
+      </div>
+
+      <div id="quote-carousel" class="reveal">
+        <div class="bg-love-50 rounded-3xl p-8 md:p-12 shadow-lg border border-love-100 relative">
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 text-4xl">❝</div>
+          <p id="quote-text" class="font-script text-2xl md:text-3xl text-love-700 leading-relaxed transition-opacity duration-500"></p>
+          <div id="quote-author" class="mt-6 text-love-400 text-sm transition-opacity duration-500"></div>
+        </div>
+
+        <div class="flex justify-center gap-3 mt-8">
+          <button onclick="prevQuote()" class="w-10 h-10 rounded-full bg-love-100 hover:bg-love-200 text-love-600 flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="nextQuote()" class="w-10 h-10 rounded-full bg-love-100 hover:bg-love-200 text-love-600 flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL SECTION ===== -->
+  <section class="hero-bg py-24 md:py-36 relative overflow-hidden">
+    <div class="relative z-10 text-center px-4 max-w-2xl mx-auto">
+      <div class="text-6xl md:text-8xl mb-6 pulse-heart inline-block">💖</div>
+      <h2 class="font-script text-4xl md:text-6xl text-white mb-6 glow">Te Amo Para Sempre</h2>
+      <p class="text-white/80 text-lg md:text-xl leading-relaxed mb-8">
+        Você é o melhor capítulo da minha vida. E minha história favorita para contar. 🥰
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#contador" class="bg-white text-love-600 px-8 py-3 rounded-full font-semibold hover:bg-love-50 transition-colors shadow-lg">
+          💕 Ver Nosso Tempo
+        </a>
+        <a href="#carta" class="bg-white/20 text-white px-8 py-3 rounded-full font-semibold hover:bg-white/30 transition-colors border border-white/30 backdrop-blur-sm">
+          💌 Ler Carta
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-love-900 py-8 text-center">
+    <p class="text-love-200 text-sm">
+      Feito com 💖 e muito amor
+    </p>
+    <p class="text-love-300 text-xs mt-2 font-script text-lg">
+      29/08/2024 → 21/02/2026 → Para Sempre ♾️
+    </p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== LOVE COUNTER =====
+    const datingDate = new Date('2026-02-21T00:00:00');
+    const metDate = new Date('2024-08-29T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - datingDate;
+
+      if (diff < 0) {
+        // Haven't started dating yet - show countdown
+        const countdown = datingDate - now;
+        const days = Math.floor(countdown / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((countdown % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((countdown % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((countdown % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+
+        document.getElementById('total-months').textContent = '~0';
+        document.getElementById('total-weeks').textContent = '~0';
+        document.getElementById('total-heartbeats').textContent = '~0';
+      } else {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days.toLocaleString('pt-BR');
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+        const totalMonths = Math.floor(days / 30.44);
+        const totalWeeks = Math.floor(days / 7);
+        const totalHeartbeats = Math.floor(days * 100000); // ~100k beats/day
+
+        document.getElementById('total-months').textContent = totalMonths.toLocaleString('pt-BR');
+        document.getElementById('total-weeks').textContent = totalWeeks.toLocaleString('pt-BR');
+        document.getElementById('total-heartbeats').textContent = totalHeartbeats.toLocaleString('pt-BR');
+      }
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // ===== FLOATING HEARTS =====
+    function createHeart() {
+      const container = document.getElementById('hearts-container');
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+
+      const hearts = ['💕', '💖', '💗', '💝', '❤️', '🩷', '💓', '🥰'];
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 15000);
+    }
+
+    setInterval(createHeart, 2500);
+    // Create a few initially
+    for (let i = 0; i < 5; i++) {
+      setTimeout(createHeart, i * 500);
+    }
+
+    // ===== STARS IN HERO =====
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        star.style.width = (Math.random() * 3 + 1) + 'px';
+        star.style.height = star.style.width;
+        container.appendChild(star);
+      }
+    }
+    createStars();
+
+    // ===== QUOTES CAROUSEL =====
+    const quotes = [
+      { text: "Eu te amo não por quem você é, mas por quem eu sou quando estou com você.", author: "Roy Croft" },
+      { text: "Em todo o mundo, não há coração para mim como o seu. Em todo o mundo, não há amor para você como o meu.", author: "Maya Angelou" },
+      { text: "A melhor coisa para se deter na vida é um ao outro.", author: "Audrey Hepburn" },
+      { text: "O amor não se vê com os olhos, mas com o coração.", author: "William Shakespeare" },
+      { text: "Eu sei que em algum lugar do universo, eu te encontrei. E esse é o melhor lugar do mundo.", author: "Desconhecido" },
+      { text: "Se eu pudesse chegar até o céu e pegar uma estrela por cada vez que você me faz sorrir, eu teria o céu inteiro na mão.", author: "Desconhecido" },
+      { text: "O amor é composto de uma única alma habitando dois corpos.", author: "Aristóteles" },
+      { text: "Você é o hoje e todos os amanhãs do meu coração.", author: "Desconhecido" },
+    ];
+
+    let currentQuote = 0;
+
+    function showQuote(index) {
+      const textEl = document.getElementById('quote-text');
+      const authorEl = document.getElementById('quote-author');
+
+      textEl.style.opacity = '0';
+      authorEl.style.opacity = '0';
+
+      setTimeout(() => {
+        textEl.textContent = quotes[index].text;
+        authorEl.textContent = '— ' + quotes[index].author;
+        textEl.style.opacity = '1';
+        authorEl.style.opacity = '1';
+      }, 300);
+    }
+
+    function nextQuote() {
+      currentQuote = (currentQuote + 1) % quotes.length;
+      showQuote(currentQuote);
+    }
+
+    function prevQuote() {
+      currentQuote = (currentQuote - 1 + quotes.length) % quotes.length;
+      showQuote(currentQuote);
+    }
+
+    showQuote(0);
+
+    // Auto-rotate quotes
+    setInterval(nextQuote, 8000);
+
+    // ===== SCROLL REVEAL =====
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 150;
+
+        if (elementTop < windowHeight - revealPoint) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    // Initial check
+    revealOnScroll();
+
+    // ===== CLICK SPARKLE EFFECT =====
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.textContent = ['✨', '💖', '💕', '⭐', '💗'][Math.floor(Math.random() * 5)];
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = e.clientX + 'px';
+        sparkle.style.top = e.clientY + 'px';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.zIndex = '9999';
+        sparkle.style.fontSize = '16px';
+        sparkle.style.transition = 'all 1s ease-out';
+        sparkle.style.opacity = '1';
+        document.body.appendChild(sparkle);
+
+        const angle = (Math.PI * 2 / 5) * i;
+        const distance = 50 + Math.random() * 30;
+
+        requestAnimationFrame(() => {
+          sparkle.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+          sparkle.style.opacity = '0';
+        });
+
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
